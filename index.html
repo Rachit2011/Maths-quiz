@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>✨ Maths Quiz — Test Your Brain! 🧠</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #3b82f6;
+      --good: #10b981;
+      --bad: #ef4444;
+      --muted: #6b7280;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      color: #111827;
+      padding: 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .fancy-title {
+      display: inline-block;
+      background: linear-gradient(90deg,#7c3aed,#06b6d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-size: 2rem;
+      margin: 0;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .question {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      border-left: 6px solid transparent;
+    }
+    .question p {
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    #submitBtn { background: var(--accent); color: white; box-shadow: 0 6px 18px rgba(59,130,246,0.18); }
+    #resetBtn  { background: #f3f4f6; color: #111827; border: 1px solid #e5e7eb; }
+
+    #result {
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #111827;
+    }
+
+    .correct { border-left-color: var(--good); }
+    .incorrect { border-left-color: var(--bad); opacity: 0.98; }
+
+    @media (max-width:600px) {
+      .fancy-title { font-size: 1.4rem; }
+      button { width: 48%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="fancy-title">✨ Maths Quiz — Test Your Brain! 🧠</h1>
+    <div class="subtitle">20 quick questions • 4 options each • submit to see your score</div>
+  </header>
+
+
+  <form id="quizForm">
+    <div class="question">
+      <p>1. What is 5 + 3 ?</p>
+      <input type="radio" name="q1" value="6"> 6<br>
+      <input type="radio" name="q1" value="8"> 8<br>
+      <input type="radio" name="q1" value="9"> 9<br>
+    </div>
+
+    <div class="question">
+      <p>2. What is 9 - 4 ?</p>
+      <input type="radio" name="q2" value="3"> 3<br>
+      <input type="radio" name="q2" value="5"> 5<br>
+      <input type="radio" name="q2" value="6"> 6<br>
+    </div>
+
+    <div class="question">
+      <p>3. What is 6 × 2 ?</p>
+      <input type="radio" name="q3" value="10"> 10<br>
+      <input type="radio" name="q3" value="12"> 12<br>
+      <input type="radio" name="q3" value="14"> 14<br>
+    </div>
+
+    <div class="question">
+      <p>4. What is 15 ÷ 3 ?</p>
+      <input type="radio" name="q4" value="4"> 4<br>
+      <input type="radio" name="q4" value="5"> 5<br>
+      <input type="radio" name="q4" value="6"> 6<br>
+    </div>
+
+    <div class="question">
+      <p>5. What is 7 + 6 ?</p>
+      <input type="radio" name="q5" value="12"> 12<br>
+      <input type="radio" name="q5" value="13"> 13<br>
+      <input type="radio" name="q5" value="14"> 14<br>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit</button>
+    <button type="button" class="btn-reset" onclick="resetQuiz()">Reset</button>
+  </form>
+
+  <div id="resultBox" style="display:none;">
+    <h3>Your Result</h3>
+    <p id="resultText"></p>
+  </div>
+
+  <script>
+    function submitQuiz() {
+      let score = 0;
+
+      // Correct answers
+      let answers = {
+        q1: "8",
+        q2: "5",
+        q3: "12",
+        q4: "5",
+        q5: "13"
+      };
+
+      for (let q in answers) {
+        let selected = document.querySelector('input[name="' + q + '"]:checked');
+        if (selected && selected.value === answers[q]) {
+          score++;
+        }
+      }
+
+      document.getElementById("resultText").innerText =
+        "You scored " + score + " out of 5 🎉";
+      document.getElementById("resultBox").style.display = "block";
+    }
+
+    function resetQuiz() {
+      // Clear all selected options
+      let inputs = document.querySelectorAll("input[type=radio]");
+      inputs.forEach(input => input.checked = false);
+
+      // Hide result box
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("resultText").innerText = "";
+    }
+  </script>
+</body>
+</html>
